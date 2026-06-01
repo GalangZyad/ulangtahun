@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahunn Cayang ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ecf,#ffc8dd,#ffd6e0);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* HALAMAN AWAL */
+#giftPage{
+    position:absolute;
+    text-align:center;
+}
+
+.gift{
+    font-size:120px;
+    animation:bounce 1.5s infinite;
+    cursor:pointer;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d8d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* BUKU */
+#bookPage{
+    display:none;
+    position:absolute;
+    width:90%;
+    max-width:800px;
+    height:600px;
+    perspective:1000px;
+}
+
+.book{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:openBook 2s forwards;
+}
+
+@keyframes openBook{
+    from{transform:rotateY(-90deg);}
+    to{transform:rotateY(0deg);}
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow-y:auto;
+}
+
+.page h1{
+    color:#ff4d8d;
+    margin-bottom:20px;
+    font-size:38px;
+}
+
+/* GALERI FOTO */
+.galeri{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.galeri img{
+    width:220px;
+    height:280px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid #ffb3d1;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    transition:0.3s;
+}
+
+.galeri img:hover{
+    transform:scale(1.05);
+}
+
+.page p{
+    font-size:18px;
+    line-height:1.7;
+    color:#555;
+}
+
+/* HATI */
+.heart{
+    position:absolute;
+    color:#ff4d8d;
+    font-size:20px;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* CONFETTI */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-20px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="giftPage">
+    <div class="gift">🎁</div>
+    <button class="btn" onclick="openGift()">Klik Kado Diciniii cayangg🎉</button>
+</div>
+
+<div id="bookPage">
+    <div class="book">
+        <div class="page">
+
+            <h1>🎂 YEAYYY Selamat Ulang Tahunnn Babe ❤️</h1>
+
+            <div class="galeri">
+                <img src="foto2.jpg" alt="Foto Kenangan 1">
+                <img src="foto3.jpg" alt="Foto Kenangan 2">
+            </div>
+
+            <p>
+                Semoga panjang umur, sehat selalu,
+                dilancarkan semua urusannya,
+                dan semua impian yang sedang diperjuangkan
+                bisa terwujud satu per satu. ✨
+
+                <br><br>
+
+                Terima kasih sudah hadir dan menjadi bagian
+                dari banyak cerita indah.
+
+                <br><br>
+
+                Semoga hari ini penuh kebahagiaan,
+                kejutan manis, dan banyak alasan untuk tersenyum.
+                💖
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openGift(){
+    document.getElementById("giftPage").style.display="none";
+    document.getElementById("bookPage").style.display="block";
+
+    const music = document.getElementById("bgMusic");
+    music.play();
+
+    createConfetti();
+}
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,400);
+
+function createConfetti(){
+
+    for(let i=0;i<150;i++){
+
+        const c=document.createElement("div");
+
+        c.classList.add("confetti");
+
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=
+        ["#ff4d8d","#ffd166","#06d6a0","#118ab2","#ef476f"]
+        [Math.floor(Math.random()*5)];
+
+        c.style.animationDuration=
+        (2+Math.random()*4)+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },7000);
+    }
+}
+</script>
+
+</body>
+</html>
